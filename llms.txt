@@ -1,0 +1,27 @@
+# GIC Excel
+
+> Excel apps for Mexican businesses: expenses, inventory, HR, operations, and bank reconciliation. Each app is a macro-enabled .xlsm file with a manual and a demo.
+
+## Products
+
+- [Gestión de Programas de Mantenimiento](https://excel.gic.mx/p/gestion-programas-mantenimiento/): Plantilla Excel para gestionar equipos, planes preventivos, programación por frecuencia y lectura, órdenes de trabajo, fallas, repuestos, costos y disponibilidad. Incluye tutorial narrado, manual operativo y alternativa…
+- [Análisis OTIF de Proveedores](https://excel.gic.mx/p/analisis-otif-de-proveedores/): Control de nivel de servicio de proveedores para compras, supply chain y operaciones. La app calcula On Time, In Full y OTIF por pedido y muestra el desempeño global, por proveedor y por periodo.
+- [Sistema de Inventario y Lista de Materiales para Construcción](https://excel.gic.mx/p/inventario-bom-construccion/): Sistema de inventario y lista de materiales (BOM) para la industria de la construcción. Gestiona materiales, almacenes, proyectos, BOM jerárquicas con versiones y factores de desperdicio, movimientos de inventario,…
+- [Control de Gastos Administrativos](https://excel.gic.mx/p/control-gastos-administrativos-xc5q98/): Toma el control total de los flujos de dinero en tu empresa sin lidiar con sistemas complejos o costosos. Control de Gastos Administrativos es una solución robusta construida sobre Microsoft Excel que centraliza la…
+  - [English](https://excel.gic.mx/en/p/control-gastos-administrativos-xc5q98/)
+- [Rotación de Personal](https://excel.gic.mx/p/rotacion-de-personal/): Registra y controla la rotación de empleados en tu organización: altas, bajas, motivos de salida y reportes por departamento y puesto.
+  - [English](https://excel.gic.mx/en/p/rotacion-de-personal/)
+- [Inventarios de Llantera + Conteo de Aceites](https://excel.gic.mx/p/inventarios-llantera/): Control de inventario de llantas y aceites: entradas, salidas, transferencias, conteos físicos, órdenes de compra y servicio. FIFO y trazabilidad DOT.
+  - [English](https://excel.gic.mx/en/p/inventarios-llantera/)
+- [Gimnasio y Escuela de Danza](https://excel.gic.mx/p/gimnasio-escuela-danza/): Gestión de clientes, membresías, pagos y asistencia a clases. 7 módulos + 11 reportes Power Query.
+  - [English](https://excel.gic.mx/en/p/gimnasio-escuela-danza/)
+
+## GIC family
+
+- [GIC Collect](https://gic.mx/): offline ODK/XLSForm data collection for iPhone and iPad.
+- [GIC Forms](https://forms.gic.mx/): 84,000+ form templates and guides.
+- [GIC Excel apps](https://excel.gic.mx/): this catalog.
+
+## Contact
+
+- Email: collect@gic.mx

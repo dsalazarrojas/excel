@@ -53,3 +53,19 @@ Los directorios pueden incluir archivos auxiliares (datos de ejemplo, scripts de
 ## Contribuir
 
 Si quieres proponer una nueva aplicación o reportar un problema, abre un [issue](../../issues) con la descripción del requerimiento.
+
+---
+
+## Publicar el catálogo (excel.gic.mx)
+
+El sitio se genera desde el catálogo de Goods y vive en GitHub Pages:
+
+```sh
+node scripts/generate-pages.js --strict
+```
+
+- `--strict` falla si una página queda por debajo de 350 palabras, si el título pasa de 70 caracteres, si la meta descripción sale de 70–165, o si falta un solo H1, tres H2 o el schema Product/FAQ/Breadcrumb.
+- Sin conexión a la API: `node scripts/generate-pages.js --catalog catalog.snapshot.json --strict`.
+- `GOODS_API_BASE` permite cambiar el origen de la API. Hoy apunta a `https://onepageapps-bridge.dsalazar.workers.dev` porque `api.excel.gic.mx` no tiene certificado TLS; cuando se arregle, basta con volver a `https://api.excel.gic.mx` en `config.js` y en el generador.
+- La descripción del producto es el cuerpo editorial de la página: conviene que tenga 300+ palabras, con módulos, reportes y a quién le sirve. El generador añade encabezados, “Qué incluye”, pasos, detalles del archivo, preguntas frecuentes, productos relacionados, breadcrumbs y JSON-LD.
+- El generador también escribe `sitemap.xml` (con `lastmod`), `robots.txt`, `llms.txt`, `404.html` y los enlaces estáticos de producto en la portada.
