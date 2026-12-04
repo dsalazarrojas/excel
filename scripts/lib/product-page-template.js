@@ -68,7 +68,7 @@ const STRINGS = {
 };
 
 const SITE_ORIGIN = 'https://excel.gic.mx';
-const API_BASE = process.env.GOODS_API_BASE || 'https://onepageapps-bridge.dsalazar.workers.dev';
+const API_BASE = process.env.GOODS_API_BASE || 'https://api-excel.gic.mx';
 
 const escapeHtml = (value) =>
   String(value ?? '')

@@ -66,6 +66,6 @@ node scripts/generate-pages.js --strict
 
 - `--strict` falla si una página queda por debajo de 350 palabras, si el título pasa de 70 caracteres, si la meta descripción sale de 70–165, o si falta un solo H1, tres H2 o el schema Product/FAQ/Breadcrumb.
 - Sin conexión a la API: `node scripts/generate-pages.js --catalog catalog.snapshot.json --strict`.
-- `GOODS_API_BASE` permite cambiar el origen de la API. Hoy apunta a `https://onepageapps-bridge.dsalazar.workers.dev` porque `api.excel.gic.mx` no tiene certificado TLS; cuando se arregle, basta con volver a `https://api.excel.gic.mx` en `config.js` y en el generador.
+- `GOODS_API_BASE` permite cambiar el origen de la API. Hoy apunta a `https://api-excel.gic.mx`, un subdominio de un nivel cubierto por el certificado comodín de `gic.mx`. El host anterior `api.excel.gic.mx` tiene dos niveles y no tiene certificado TLS; no debe usarse.
 - La descripción del producto es el cuerpo editorial de la página: conviene que tenga 300+ palabras, con módulos, reportes y a quién le sirve. El generador añade encabezados, “Qué incluye”, pasos, detalles del archivo, preguntas frecuentes, productos relacionados, breadcrumbs y JSON-LD.
 - El generador también escribe `sitemap.xml` (con `lastmod`), `robots.txt`, `llms.txt`, `404.html` y los enlaces estáticos de producto en la portada.

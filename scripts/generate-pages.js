@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { renderProductPage } = require('./lib/product-page-template');
 
-const API_BASE = process.env.GOODS_API_BASE || 'https://onepageapps-bridge.dsalazar.workers.dev';
+const API_BASE = process.env.GOODS_API_BASE || 'https://api-excel.gic.mx';
 const SITE_ORIGIN = 'https://excel.gic.mx';
 const root = path.resolve(__dirname, '..');
 
@@ -188,7 +188,15 @@ async function main() {
   if (CATALOG_FILE) {
     payload = JSON.parse(fs.readFileSync(path.resolve(CATALOG_FILE), 'utf8'));
   } else {
-    const response = await fetch(`${API_BASE}/api/goods/catalog`);
+    let response;
+    try {
+      response = await fetch(`${API_BASE}/api/goods/catalog`);
+    } catch (error) {
+      throw new Error(
+        `Catalog request failed (${error.message}). If DNS for ${API_BASE} has not propagated on this machine, ` +
+          'save the catalog JSON and run with --catalog <file> (see README).'
+      );
+    }
     if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
     payload = await response.json();
   }
