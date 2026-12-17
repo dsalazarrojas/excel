@@ -21,6 +21,7 @@
 - [GIC Collect](https://gic.mx/): offline ODK/XLSForm data collection for iPhone and iPad.
 - [GIC Forms](https://forms.gic.mx/): 84,000+ form templates and guides.
 - [GIC Excel apps](https://excel.gic.mx/): this catalog.
+- [SQL to Power Query M converter](https://gic.mx/sql-to-power-m/): compile SQL to Power Query M in the browser; no workbook data is uploaded.
 
 ## Contact
 
