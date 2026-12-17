@@ -166,6 +166,7 @@ function llms(products, translations) {
     '- [GIC Collect](https://gic.mx/): offline ODK/XLSForm data collection for iPhone and iPad.',
     '- [GIC Forms](https://forms.gic.mx/): 84,000+ form templates and guides.',
     '- [GIC Excel apps](https://excel.gic.mx/): this catalog.',
+    '- [SQL to Power Query M converter](https://gic.mx/sql-to-power-m/): compile SQL to Power Query M in the browser; no workbook data is uploaded.',
     '',
     '## Contact',
     '',
@@ -180,7 +181,7 @@ function notFound() {
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página no encontrada | GIC Excel</title><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="/assets/gic-logo.png">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.card{max-width:560px;padding:40px;text-align:center}h1{margin:0 0 12px;font-size:2rem}p{color:#475569}a{color:#1e3a5f;font-weight:700}</style>
-</head><body><main class="card"><h1>Página no encontrada</h1><p>La página que buscas no existe o cambió de lugar.</p><p><a href="/">Volver al catálogo</a> · <a href="https://gic.mx/">GIC Collect</a> · <a href="https://forms.gic.mx/">GIC Forms</a></p></main></body></html>`;
+</head><body><main class="card"><h1>Página no encontrada</h1><p>La página que buscas no existe o cambió de lugar.</p><p><a href="/">Volver al catálogo</a> · <a href="https://gic.mx/">GIC Collect</a> · <a href="https://forms.gic.mx/">GIC Forms</a> · <a href="https://gic.mx/sql-to-power-m/">SQL to Power Query M converter</a></p></main></body></html>`;
 }
 
 async function main() {
