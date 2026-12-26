@@ -174,7 +174,7 @@
     const message = document.getElementById('request-message');
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const button = form.querySelector('button[type="submit"]');
+      const button = form.querySelector('button[type="submit"], button:not([type])');
       button.disabled = true;
       message.textContent = 'Enviando…';
       try {
