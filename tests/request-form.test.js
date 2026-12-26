@@ -39,7 +39,8 @@ for (const page of ['index.html', 'en/index.html']) {
     vm.runInNewContext(source, { window, document, fetch, URLSearchParams, FormData: class { get() { return 'text'; } } });
     listeners.forEach((fn) => fn());
     await submit({ preventDefault() {} });
-    assert.deepEqual(sent, [['https://api.example.test/api/goods/requests', 'POST']]);
+    // One request, then its anonymous count.
+    assert.deepEqual(sent, [['https://api.example.test/api/goods/requests', 'POST'], ['https://f.gic.mx/e', 'POST']]);
     assert.match(message.textContent, /T-1/);
     assert.equal(button.disabled, false);
   });
