@@ -3,6 +3,72 @@
 
   const GOODS_API_BASE = String(root.GOODS_API_BASE || '').replace(/\/$/, '');
 
+  // Anonymous daily totals on f.gic.mx: only an event name from a fixed list leaves the page.
+  const COUNTER_URL = 'https://f.gic.mx/e';
+  // Page slug to the short product key the counter accepts.
+  const PRODUCT_KEYS = {
+    'analisis-otif-de-proveedores': 'otif',
+    'control-gastos-administrativos': 'gastos',
+    'control-gastos-administrativos-xc5q98': 'gastos',
+    'gestion-programas-mantenimiento': 'mantenimiento',
+    'gimnasio-escuela-danza': 'gimnasio',
+    'inventario-bom-construccion': 'bom',
+    'inventarios-llantera': 'llantera',
+    'rotacion-de-personal': 'rotacion',
+  };
+
+  function isQaVisit() {
+    try {
+      const query = new URLSearchParams(root.location.search);
+      if (query.get('qa') === '1' || query.get('src') === 'qa') return true;
+      return root.localStorage.getItem('gic-analytics-qa') === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function count(event) {
+    try {
+      if (isQaVisit()) return;
+      const body = JSON.stringify({ site: 'excel', event });
+      try {
+        if (root.navigator.sendBeacon?.(COUNTER_URL, new root.Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+      } catch (_) {}
+      root.fetch(COUNTER_URL, { method: 'POST', body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
+    } catch (_) {
+      // Counting must never break a page or a purchase.
+    }
+  }
+
+  function countProduct(event, slug) {
+    count(Object.hasOwn(PRODUCT_KEYS, slug) ? `${event}:${PRODUCT_KEYS[slug]}` : event);
+  }
+
+  const slugFromPath = (path) => (String(path || '').match(/(?:^|\/)p\/([^/?#]+)\//) || [])[1] || '';
+
+  // Shadows fetch for this file, so checkout and request outcomes are counted
+  // without changing the code that handles them.
+  async function fetch(url, options) {
+    const target = String(url);
+    const isCheckout = target.includes('/api/goods/checkout/');
+    let response;
+    try {
+      response = await root.fetch(url, options);
+    } catch (err) {
+      if (isCheckout) count('checkout_error');
+      throw err;
+    }
+    try {
+      if (isCheckout) {
+        const payload = await response.clone().json().catch(() => ({}));
+        count(response.ok && payload.url ? 'checkout_opened' : 'checkout_error');
+      } else if (response.ok && target.includes('/api/goods/requests')) {
+        count('request_sent');
+      }
+    } catch (_) {}
+    return response;
+  }
+
   // Kept intentionally equivalent to the standalone browse page utility.
   function escapeHtml(value) {
     return String(value ?? '')
@@ -198,6 +264,8 @@
     const support = document.getElementById('support-session');
     if (!sessionId) { state.textContent = 'Falta el identificador de la sesión de pago.'; return; }
     support.textContent = sessionId;
+    countPurchaseReturn(sessionId);
+    document.getElementById('download-link')?.addEventListener('click', () => count('download_click'));
     const started = Date.now();
     const poll = async () => {
       if (Date.now() - started >= 120000) { state.textContent = 'El pago sigue procesándose. Intenta abrir esta página de nuevo en unos minutos o contacta a soporte con el identificador mostrado.'; return; }
@@ -224,8 +292,34 @@
     poll();
   }
 
-  const api = { escapeHtml, debounce, formatPrice, renderProductCard, isPublicUrl, wireBuyButtons };
+  // Once per checkout session per browser. The session id is kept here and never sent.
+  function countPurchaseReturn(sessionId) {
+    try {
+      const seen = JSON.parse(root.localStorage.getItem('gic-purchase-returns') || '[]');
+      if (seen.includes(sessionId)) return;
+      root.localStorage.setItem('gic-purchase-returns', JSON.stringify([...seen, sessionId].slice(-20)));
+    } catch (_) {
+      // Storage unavailable: count this visit.
+    }
+    count('purchase_return');
+  }
+
+  function initCounting() {
+    const path = root.location.pathname;
+    const pageSlug = /^\/(en\/)?p\//.test(path) ? slugFromPath(path) : '';
+    if (pageSlug) countProduct('product_view', pageSlug);
+    // Capture phase: runs before the checkout handler disables the button.
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest?.('[data-buy-product]');
+      if (!button || button.disabled) return;
+      // Catalog cards link to p/<slug>/; product.html carries ?slug=.
+      const cardLink = button.closest('article')?.querySelector('a[href*="p/"]');
+      countProduct('buy_click', pageSlug || slugFromPath(cardLink?.getAttribute('href')) || new URLSearchParams(root.location.search).get('slug'));
+    }, true);
+  }
+
+  const api = { escapeHtml, debounce, formatPrice, renderProductCard, isPublicUrl, wireBuyButtons, count };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.GoodsStore = api;
-  if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => { initCatalog(); initRequestForm(); initSuccess(); initProductPage(); });
+  if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => { initCatalog(); initRequestForm(); initSuccess(); initProductPage(); initCounting(); });
 })(typeof window !== 'undefined' ? window : globalThis);
